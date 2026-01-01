@@ -10,5 +10,3 @@ fileList = []
 files = c.fileListCreator(folderpathy)
 
 extenlist = c.extensionListCreater(files)
-
-for i in range(len(extenlist)):
