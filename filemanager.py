@@ -1,0 +1,53 @@
+import os
+import shutil as sh
+
+#making files list
+#for the purpose of sorting files in a folder chosen by the user
+def fileListCreator(folderpath):
+    fullpaths = {}
+    fileList = []
+    try:
+      items = os.listdir(folderpath)
+    except:
+          print("Access denied")
+          return
+    for item in items:
+       fullpath = os.path.join(folderpath, item)
+       if os.path.isdir(fullpath):
+           return fileListCreator(fullpath)
+       else:
+           fullpaths[folderpath]
+           fileList.append(item)
+    return fileList
+
+#making extension lists
+def extensionListCreater(file_list):
+    ext_li = []
+    for file_name in file_list:
+        for i in range(len(file_name)):
+           #checks if the extension already there in file_li
+            if file_name[i] == '.':
+              if file_name[i:] not in ext_li:
+                ext_li.append(file_name[i:])
+    return ext_li
+
+#segregating the files from file list
+def segregateFile(file_li, ext_li):
+    segregated_files = {}
+    for i in range(len(ext_li)):
+        segregated_files[ext_li[i]] = []
+        for file in file_li:
+           if file.endswith(ext_li[i]):
+              segregated_files[ext_li[i]].append(file)
+    return segregated_files
+
+#creating folders for the extensions and getting folder names
+def folderCreator(ext_li):
+    folderNames = []
+    for extension in ext_li:
+        foldername = extension.replace('.', '')+'FileFolder'
+        os.makedirs(foldername, exist_ok=True)
+        folderNames.append(foldername)
+    return folderNames
+
+#Copying the files and placing them in the folder names
