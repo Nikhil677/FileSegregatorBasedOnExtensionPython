@@ -51,3 +51,17 @@ def folderCreator(ext_li):
     return folderNames
 
 #Copying the files and placing them in the folder names
+def moveFiles(segregated_files, folder_map):
+    for ext, files in segregated_files.items():
+        destination_folder = folder_map[ext]
+
+        for file_path in files:
+            try:
+                file_name = os.path.basename(file_path)
+                destination_path = os.path.join(destination_folder, file_name)
+
+                if not os.path.exists(destination_path):
+                    sh.move(file_path, destination_path)
+
+            except Exception as e:
+                print(f"Failed to move {file_path}: {e}")
