@@ -24,11 +24,13 @@ def fileListCreator(folderpath):
 def extensionListCreater(file_list):
     ext_li = []
     for file_name in file_list:
-        for i in range(len(file_name)):
-           #checks if the extension already there in file_li
-            if file_name[i] == '.':
-              if file_name[i:] not in ext_li:
-                ext_li.append(file_name[i:])
+        # Get only the filename (without the path)
+        just_filename = os.path.basename(file_name)
+        # Use rsplit to split from the right, get the extension
+        if '.' in just_filename:
+            ext = '.' + just_filename.rsplit('.', 1)[1]
+            if ext not in ext_li:
+                ext_li.append(ext)
     return ext_li
 
 #segregating the files from file list
@@ -52,7 +54,7 @@ def folderCreator(ext_li, base_path):
     return folderNames
 
 #Copying the files and placing them in the folder names
-def moveFiles(segregated_files, folder_map):
+def copyFiles(segregated_files, folder_map):
     for ext, files in segregated_files.items():
         destination_folder = folder_map[ext]
 
@@ -77,5 +79,5 @@ def organizeFiles(folderpath):
     ext_list = extensionListCreater(file_list)
     segregated_files = segregateFile(file_list, ext_list)
     folder_map = folderCreator(ext_list, folderpath)
-    moveFiles(segregated_files, folder_map)
+    copyFiles(segregated_files, folder_map)
     print("Files organized successfully!")
