@@ -4,20 +4,20 @@ import shutil as sh
 #making files list
 #for the purpose of sorting files in a folder chosen by the user
 def fileListCreator(folderpath):
-    fullpaths = {}
     fileList = []
     try:
-      items = os.listdir(folderpath)
+        items = os.listdir(folderpath)
     except:
-          print("Access denied")
-          return
+        print("Access denied")
+        return fileList
+    
     for item in items:
-       fullpath = os.path.join(folderpath, item)
-       if os.path.isdir(fullpath):
-           return fileListCreator(fullpath)
-       else:
-           fullpaths[folderpath]
-           fileList.append(item)
+        fullpath = os.path.join(folderpath, item)
+        if os.path.isdir(fullpath):
+            fileList.extend(fileListCreator(fullpath))
+        else:
+            fileList.append(fullpath)
+    
     return fileList
 
 #making extension lists
@@ -42,12 +42,13 @@ def segregateFile(file_li, ext_li):
     return segregated_files
 
 #creating folders for the extensions and getting folder names
-def folderCreator(ext_li):
-    folderNames = []
+def folderCreator(ext_li, base_path):
+    folderNames = {}
     for extension in ext_li:
-        foldername = extension.replace('.', '')+'FileFolder'
-        os.makedirs(foldername, exist_ok=True)
-        folderNames.append(foldername)
+        foldername = extension.replace('.', '') + 'FileFolder'
+        folder_path = os.path.join(base_path, foldername)
+        os.makedirs(folder_path, exist_ok=True)
+        folderNames[extension] = folder_path
     return folderNames
 
 #Copying the files and placing them in the folder names
@@ -65,3 +66,16 @@ def moveFiles(segregated_files, folder_map):
 
             except Exception as e:
                 print(f"Failed to move {file_path}: {e}")
+
+# Main function to orchestrate the process
+def organizeFiles(folderpath):
+    file_list = fileListCreator(folderpath)
+    if not file_list:
+        print("No files found")
+        return
+    
+    ext_list = extensionListCreater(file_list)
+    segregated_files = segregateFile(file_list, ext_list)
+    folder_map = folderCreator(ext_list, folderpath)
+    moveFiles(segregated_files, folder_map)
+    print("Files organized successfully!")
