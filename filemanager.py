@@ -62,10 +62,10 @@ def moveFiles(segregated_files, folder_map):
                 destination_path = os.path.join(destination_folder, file_name)
 
                 if not os.path.exists(destination_path):
-                    sh.move(file_path, destination_path)
+                    sh.copy2(file_path, destination_path)
 
             except Exception as e:
-                print(f"Failed to move {file_path}: {e}")
+                print(f"Failed to copy {file_path}: {e}")
 
 # Main function to orchestrate the process
 def organizeFiles(folderpath):
